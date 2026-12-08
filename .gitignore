@@ -1,0 +1,8 @@
+/port/build/
+/bin/
+/TX50UH Wi-Fi.app/
+/.tx50uh-gui.*/
+/dist/
+/firmware/rtw8852c_fw-2.bin*
+.DS_Store
+*.dSYM/

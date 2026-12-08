@@ -1,0 +1,6 @@
+# Third-party sources
+
+- `port/` and the rtw89 base are from [rtw89-macos b9b8dd0](https://github.com/Long0823-1/rtw89-macos/tree/b9b8dd015fe02229ed8849bf56945f9a1aa91f57). The base includes Linux compatibility headers under their original licenses. The TX50UH port adds adapter-specific USB, Wi-Fi and networking changes.
+- `rtw89/src/rtw8852c*` is from [Linux v7.3](https://github.com/torvalds/linux/tree/v7.3/drivers/net/wireless/realtek/rtw89). The RTL8852CU USB table was narrowed to the Archer TX50UH and the unrelated Valve LED setup removed. The linked driver is distributed under GPL-2.0, see `COPYING`.
+- The build downloads unmodified [Realtek firmware from linux-firmware](https://gitlab.com/kernel-firmware/linux-firmware/-/blob/6f20b31f588e12d58e21da8065bb5802611a6274/rtw89/rtw8852c_fw-2.bin) and checks its SHA-256 digest. The [firmware license](firmware/LICENCE.rtlwifi_firmware.txt) accompanies the build.
+- `tx50uh-usb` dynamically links [libusb](https://github.com/libusb/libusb) (LGPL-2.1-or-later) and uses the standard SCSI eject sequence documented in [usb_modeswitch](https://github.com/NetworkManager/usb_modeswitch/blob/master/usb_modeswitch.c). The locally built app identifies the libusb version and includes its license.
