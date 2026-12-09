@@ -21,6 +21,8 @@ make -j4 gui
 
 The first build downloads a pinned Realtek firmware image from [linux-firmware](https://gitlab.com/kernel-firmware/linux-firmware/-/blob/6f20b31f588e12d58e21da8065bb5802611a6274/rtw89/rtw8852c_fw-2.bin) and verifies its SHA-256 digest. Run `make` for the command-line tools alone or `make gui` to also produce `TX50UH Wi-Fi.app` in the project root. The app bundles the tools, firmware and libusb. The build uses a local ad hoc signature and requires no Apple Developer account.
 
+When building libusb 1.0.30 from source with the macOS 27 SDK, run `ac_cv_func_pipe2=no ./configure` so the library also works on macOS 26. The app build checks the bundled library for this compatibility issue.
+
 ## Connect
 
 1. Open the locally built **TX50UH Wi-Fi.app** and plug in the adapter.

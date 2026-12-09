@@ -20,6 +20,10 @@ if [[ "$libusb" != /* || ! -f "$libusb" ]]; then
     exit 1
 fi
 cp "$libusb" "$app/Contents/Frameworks/libusb.dylib"
+if nm -u "$app/Contents/Frameworks/libusb.dylib" | grep -Fx '_pipe2' >/dev/null; then
+    printf 'Bundled libusb requires pipe2, which is unavailable on macOS 26. Rebuild libusb with ac_cv_func_pipe2=no.\n' >&2
+    exit 1
+fi
 libusb_root="$(pkg-config --variable=prefix libusb-1.0)"
 if [[ ! -f "$libusb_root/COPYING" ]]; then
     printf 'Cannot locate the libusb license at %s/COPYING.\n' "$libusb_root" >&2
@@ -39,6 +43,10 @@ for binary in "$app/Contents/Frameworks/libusb.dylib" "$app/Contents/bin/tx50uh-
 done
 codesign --force --sign - "$app"
 codesign --verify --deep --strict "$app"
+if ! "$app/Contents/bin/tx50uh-usb" check-libusb; then
+    printf 'Bundled libusb could not initialize on this Mac.\n' >&2
+    exit 1
+fi
 
 destination="$project/TX50UH Wi-Fi.app"
 if [[ -e "$destination" ]]; then

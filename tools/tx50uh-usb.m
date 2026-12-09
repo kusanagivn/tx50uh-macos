@@ -461,12 +461,26 @@ static int cleanup_stale(bool list_only)
     return failed ? 1 : 0;
 }
 
+static int check_libusb(void)
+{
+    libusb_context *context = NULL;
+    int error = libusb_init_context(&context, NULL, 0);
+    if (error) {
+        fprintf(stderr, "libusb initialization failed: %s\n", libusb_error_name(error));
+        return 1;
+    }
+
+    libusb_exit(context);
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
     if (argc != 2) {
-        fprintf(stderr, "Usage: %s status|detect|switch\n", argv[0]);
+        fprintf(stderr, "Usage: %s status|detect|switch|check-libusb\n", argv[0]);
         return 64;
     }
+    if (!strcmp(argv[1], "check-libusb")) return check_libusb();
     if (!strcmp(argv[1], "cleanup")) return cleanup_stale(false);
     if (!strcmp(argv[1], "stale")) return cleanup_stale(true);
     struct adapter_usb device = detect_adapter();
@@ -478,6 +492,6 @@ int main(int argc, char **argv)
         }
     }
 
-    fprintf(stderr, "Usage: %s status|detect|switch\n", argv[0]);
+    fprintf(stderr, "Usage: %s status|detect|switch|check-libusb\n", argv[0]);
     return 64;
 }
